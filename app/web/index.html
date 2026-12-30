@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SAM Voice Studio 1.5 · Multibahasa</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="logo.svg" />
+  </head>
+  <body>
+    <!-- Output audio dibuat dengan kecerdasan buatan. -->
+    <header>
+      <div class="brand">
+        <img width="35" height="35" src="logo.svg" alt="" />SAM
+        <span>Voice Studio 1.5</span>
+      </div>
+      <div class="project">
+        <button
+          data-do="projects"
+          aria-label="Proyek"
+          title="Proyek"
+          data-ico="folder"
+        ></button
+        ><input id="name" aria-label="Nama proyek" maxlength="60" /><small
+          id="save"
+        ></small>
+      </div>
+      <div class="spacer"></div>
+      <button data-do="models" class="chip"><b class="dot"></b>Lokal</button
+      ><button data-do="export" data-ico="export" class="primary">
+        Ekspor
+      </button>
+    </header>
+    <main>
+      <nav id="nav"></nav>
+      <div id="desk">
+        <section id="sheet">
+          <div class="row top">
+            <h1>Naskah</h1>
+            <small id="summary"></small><span class="spacer"></span
+            ><button
+              data-do="paste"
+              data-ico="paste"
+              title="Tempel naskah panjang"
+            >
+              Impor</button
+            ><button data-do="add" data-ico="add" class="soft">Blok</button>
+          </div>
+          <div id="lines"></div>
+          <div id="bottom" class="row">
+            <button data-do="add" data-ico="add">Tambah blok</button
+            ><span class="spacer"></span
+            ><button data-do="all" data-ico="layers">Buat semua</button>
+          </div>
+        </section>
+        <section id="time"></section>
+      </div>
+      <aside id="side"></aside>
+    </main>
+    <div id="progress" hidden></div>
+    <div id="toast" role="status" hidden></div>
+    <dialog id="modal"></dialog>
+    <script src="text.js"></script>
+    <script src="studio.js"></script>
+  </body>
+</html>

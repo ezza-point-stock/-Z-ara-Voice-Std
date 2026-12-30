@@ -1,0 +1,58 @@
+{
+  "vox": [
+    {
+      "file": "VoxCPM2-Q8_0.gguf",
+      "size": 1565764064,
+      "sha": "b09cd3afab454f23922632fd474aa0d5d667e128e8bf36e81e77ec7e71fac64b",
+      "url": "https://huggingface.co/ggml-org/VoxCPM2-GGUF/resolve/main/VoxCPM2-Q8_0.gguf"
+    },
+    {
+      "file": "mmproj-VoxCPM2-BF16.gguf",
+      "size": 2007741504,
+      "sha": "2d0be367461d11e12a8544487491936a8f1d61d70d5313bb25dd50a4693be2ee",
+      "url": "https://huggingface.co/ggml-org/VoxCPM2-GGUF/resolve/main/mmproj-VoxCPM2-BF16.gguf"
+    }
+  ],
+  "director": [
+    {
+      "file": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+      "size": 491400032,
+      "sha": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+      "url": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/main/qwen2.5-0.5b-instruct-q4_k_m.gguf"
+    }
+  ],
+  "qa": [
+    {
+      "file": "tiny-decoder.int8.onnx",
+      "size": 89855401,
+      "sha": "d2fece8dd42771f1df975c6c0445770d0c292bf7547c2cae04a6c0cc57540925",
+      "url": "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-tiny/resolve/main/tiny-decoder.int8.onnx"
+    },
+    {
+      "file": "tiny-encoder.int8.onnx",
+      "size": 12937772,
+      "sha": "d24fb083ae3b1041fc24e97971d60e280c9342201fbb67b0ab428a8b4a51a434",
+      "url": "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-tiny/resolve/main/tiny-encoder.int8.onnx"
+    },
+    {
+      "file": "tiny-tokens.txt",
+      "size": 816730,
+      "sha": "b34b360dbb493e781e479794586d661700670d65564001f23024971d1f2fa126",
+      "url": "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-tiny/resolve/main/tiny-tokens.txt"
+    },
+    {
+      "file": "speaker.onnx",
+      "size": 29596979,
+      "sha": "98daf9bcf1c8abf3db374fec4c27a5eda7c58705bb3f180d057b085a72a88bb5",
+      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-recongition-models/3dspeaker_speech_campplus_sv_en_voxceleb_16k.onnx"
+    }
+  ],
+  "mood": [
+    {
+      "file": "emotion.onnx",
+      "sha": "97545d7a08d8f29e41b84f46229603528aad9099301326db69e34ae9818c12ae",
+      "size": 95388538,
+      "url": "https://huggingface.co/onnx-community/wav2vec2-base-Speech_Emotion_Recognition-ONNX/resolve/main/onnx/model_quantized.onnx"
+    }
+  ]
+}

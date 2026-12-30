@@ -1,0 +1,59 @@
+Z-ara-Voice_Studio 1.5 — ketentuan penggunaan internal
+
+A. Karya asli
+
+Sepanjang dilindungi hukum, hak atas kontribusi asli tetap pada pemegang
+hak masing-masing. Tidak ada lisensi publik yang diberikan untuk kode,
+antarmuka, merek, atau materi asli studio. Akses repositori privat tidak
+dengan sendirinya memberi izin menjual, menyalin untuk pihak lain, menerbitkan
+ulang, atau menyediakan layanan kepada pihak lain. Ikuti izin tertulis yang
+berlaku serta hak yang diberikan hukum. Pemilik belum memilih lisensi publik.
+
+B. Pengecualian untuk materi pihak ketiga
+
+Bagian A tidak mengurangi hak yang diberikan lisensi pihak ketiga. Naskah
+asli dalam licenses/ dan ketentuan pemilik komponen mengatur materi tersebut.
+README.md memetakan versi, URL sumber, komponen, dan berkas lisensinya.
+
+MIT — app/supertonic.py mengadaptasi helper Supertone Inc. (2025).
+Lihat licenses/Supertone-MIT.txt dan https://github.com/supertone-oss-archive/supertonic
+MIT juga berlaku untuk llama.cpp dan ONNX Runtime pada instalasi terpisah.
+Izin mencakup penggunaan, modifikasi, dan distribusi, termasuk komersial.
+Pertahankan pemberitahuan hak cipta, izin dan penafian pada salinan atau
+bagian substansial. MIT tidak memberikan jaminan.
+
+Apache License 2.0 — rujukan bagi VoxCPM2, konversi GGUF yang ditentukan,
+Qwen2.5-0.5B-Instruct-GGUF dan pustaka sherpa-onnx. Sumber spesifik ada di
+README.md dan app/models.json. Lihat licenses/apache-2.0.txt, terutama
+bagian 2–4, 6–9. Lisensi mencakup hak cipta dan paten kontributor dalam
+cakupan yang ditentukan, dengan klausul penghentian hak paten terkait
+gugatan tertentu. Sertakan teks lisensi saat mendistribusikan, beri tanda
+pada berkas yang diubah, pertahankan pemberitahuan yang relevan dan
+teruskan atribusi NOTICE yang berlaku bila ada. Hak merek tidak otomatis
+diberikan. Lisensi tersebut tidak menjamin hak atas suara atau data.
+
+Supertonic 3 — model dan gaya suara tunduk pada BigScience Open RAIL-M,
+terpisah dari helper MIT. Lihat licenses/Supertonic-OpenRAIL-M.txt.
+Penggunaan model dan turunannya tunduk pada bagian 5 dan seluruh Attachment A.
+Patuhi bagian 4 untuk distribusi termasuk akses jarak jauh, teruskan salinan
+lisensi, pertahankan atribusi, tandai modifikasi dan masukkan batas penggunaan
+sebagai ketentuan yang mengikat penerima. Ungkapkan dengan jelas bahwa
+konten dibuat mesin. Jangan menyamar sebagai orang lain tanpa persetujuan.
+Pengguna bertanggung jawab atas keluarannya sesuai bagian 6.
+
+Font, pustaka audio, dan runtime memiliki ketentuan masing-masing, termasuk
+OFL, BSD, LGPL dan ketentuan vendor. Teks pendamping tidak menyatakan bahwa
+biner, model, atau font terkait termasuk dalam repositori.
+
+C. Rekaman, identitas, dan hasil
+
+Tidak ada pemberian hak atas suara, kemiripan identitas, naskah, data,
+atau rekaman pihak lain. Verifikasi izin pemilik suara, hak atas rekaman,
+ketentuan penyedia dan tujuan pemakaian sebelum kloning atau distribusi.
+Label EL dan V hanya menyatakan sumber. Gunakan hanya materi berizin.
+Katalog tidak menunjukkan dukungan atau afiliasi penyedia.
+
+D. Status
+
+Ringkasan ini tidak menggantikan lisensi asli atau pendapat hukum.
+Perangkat lunak disediakan sebagaimana adanya sejauh diizinkan hukum.
