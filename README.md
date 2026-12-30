@@ -1,36 +1,45 @@
+<p align="center">
+  <img src="assets/banner.svg" alt="Z-ara Voice Studio" width="100%">
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/versi-1.5-4f46e5" alt="Versi 1.5">
+  <img src="https://img.shields.io/badge/platform-Windows%20x64-0ea5e9" alt="Platform Windows x64">
+  <img src="https://img.shields.io/badge/Python-3.12-3776ab" alt="Python 3.12">
+  <img src="https://img.shields.io/badge/bahasa-Indonesia%20%C2%B7%20Melayu%20%C2%B7%20Inggris-0f766e" alt="Bahasa Indonesia, Melayu Malaysia, dan Inggris">
+  <img src="https://img.shields.io/badge/profil%20suara-43-9333ea" alt="43 profil suara">
+  <img src="https://img.shields.io/badge/lisensi-tanpa%20lisensi%20publik-64748b" alt="Tanpa lisensi publik">
+</p>
+
 # Z-ara Voice Studio
 
-Studio suara lokal untuk Windows x64, basis kode SAM Voice Studio **1.5**. Editor naskah multi-blok dengan arahan akting per blok, perbandingan versi render, dan ekspor WAV, MP3, atau FLAC. Bahasa yang didukung: Indonesia, Melayu Malaysia, dan Inggris. Semua sintesis berjalan di komputer sendiri; tidak ada kunci API dan suara tidak dikirim ke layanan luar.
+**Studio suara AI yang berjalan sepenuhnya di komputer sendiri** — editor naskah multi-blok, arahan akting per blok, perbandingan versi render, dan ekspor WAV, MP3, atau FLAC. Basis kode SAM Voice Studio **1.5**, dengan katalog 43 profil suara berbahasa Indonesia, Melayu Malaysia, dan Inggris. Tidak ada kunci API, dan tidak ada suara yang dikirim ke layanan luar.
 
-Repositori ini privat untuk penggunaan internal. Kode asli belum mendapat lisensi publik; baca [LICENSE](LICENSE) untuk batas penggunaannya.
+## Fitur
 
-## Isi repositori
-
-- `app/` — server lokal, mesin sintesis, dan antarmuka web studio.
-- `app/web/*.wav` — 41 berkas referensi suara non-EL: Indonesia klasik dan campuran, Indonesia (V), Melayu Malaysia, Inggris, serta referensi gaya vokal. Berkas ini memang disimpan di repositori dan dipakai studio untuk pratinjau dan sintesis ekspresif.
-- `MULAI.bat` — peluncur studio di Windows.
-- `setup_super.py` dan `super.json` — pemasang model mode Cepat (Supertonic 3) dengan pemeriksaan SHA-256.
-- `app/models.json` — manifest unduhan model opsional (VoxCPM2, Qwen, QA, analisis emosi) beserta ukuran dan SHA-256.
-- `licenses/` — teks lisensi komponen pihak ketiga.
-- `tests/` — pemeriksaan statis repositori dan uji audio lokal.
-
-Yang tidak disimpan di repositori: proyek dan data pengguna, model, runtime, engine biner, font biner, installer, dan kunci API. Berkas WAV referensi kelompok EL (Faishol, Serena, Nilasari, Angkasa, Alfin 1, Alfin 2) juga tidak disertakan; profil EL hanya berfungsi bila berkas referensinya tersedia dari instalasi lokal pemilik.
+| Fitur | Keterangan |
+|---|---|
+| Editor naskah multi-blok | Naskah dipecah per blok dengan arahan emosi dan jeda di dalam teks |
+| Mode Cepat | 25 profil Supertonic 3, ringan di CPU, tanpa unduhan model besar |
+| Mode ekspresif VoxCPM2 | Kloning suara, desain suara, dan tag emosi lewat engine llama.cpp lokal |
+| Katalog 43 profil | Indonesia klasik dan campuran, Indonesia (EL), Indonesia (V), Melayu Malaysia, Inggris |
+| Perbandingan versi | Bandingkan hasil render sebelum memilih yang diekspor |
+| Ekspor | WAV, MP3, dan FLAC dari studio lokal |
+| Pemeriksaan kualitas | Manifest model dengan SHA-256 dan audit repositori bawaan |
 
 ## Katalog suara
 
-Katalog memuat **43 profil**:
-
-| Kelompok | Profil | Keterangan |
+| Kelompok | Profil | Referensi WAV di repositori |
 |---|---:|---|
-| Indonesia klasik dan campuran | 16 | 10 gaya dasar dan 6 campuran, mode Cepat Supertonic |
-| Indonesia (EL) | 6 | Profil ekspresif VoxCPM2; referensi WAV tidak disertakan di repositori |
-| Indonesia (V) | 3 | V-Muti, V-Nopal, V-Fahri; referensi WAV disertakan |
-| Melayu Malaysia | 9 | Hakim, Alya, Suri, Irfan, Nadia, Azman, Salmah, Farid, Hana; referensi WAV disertakan |
-| Inggris | 9 | Campuran Supertonic dengan referensi WAV disertakan |
+| Indonesia klasik dan campuran | 16 | Disertakan |
+| Indonesia (EL) | 6 | **Tidak disertakan** — Faishol, Serena, Nilasari, Angkasa, Alfin 1, dan Alfin 2 hanya berfungsi bila berkas referensinya tersedia dari instalasi lokal pemilik |
+| Indonesia (V) | 3 | Disertakan — V-Muti, V-Nopal, V-Fahri |
+| Melayu Malaysia | 9 | Disertakan — Hakim, Alya, Suri, Irfan, Nadia, Azman, Salmah, Farid, Hana |
+| Inggris | 9 | Disertakan |
 
-Pilih suara lewat **Suara → Bawaan** di studio. Kloning suara baru tersedia lewat **Suara → Kloning** untuk rekaman yang berizin.
+Pilih suara lewat **Suara → Bawaan** di studio. Kloning suara baru tersedia lewat **Suara → Kloning**, khusus untuk rekaman yang berizin.
 
-## Menjalankan
+## Memulai
 
 ### Dengan instalasi SAM Voice Studio 1.5 yang sudah ada
 
@@ -55,15 +64,41 @@ py -3.12 -m venv .venv
 
 Pemasang mengunduh 17 berkas model Supertonic 3 dan memeriksa SHA-256-nya terhadap [super.json](super.json); unduhan yang hash-nya tidak cocok ditolak. Untuk memeriksa berkas lokal tanpa mengunduh, gunakan `setup_super.py --verify`.
 
-Mode Cepat mencakup 25 profil Supertonic. Sintesis ekspresif, kloning, desain suara, dan tag emosi memakai VoxCPM2: pasang arsip Windows CPU x64 [llama.cpp b13810](https://github.com/ggml-org/llama.cpp/releases/tag/b13810) ke folder `engine` (llama-tts.exe, llama-completion.exe, dan DLL pendamping langsung di folder itu), lalu unduh model VoxCPM2 sekitar 3,57 GB lewat panel **Mesin → VoxCPM2 → Unduh** di studio. Model Qwen untuk arahan otomatis bersifat opsional.
+Mode ekspresif, kloning, desain suara, dan tag emosi memakai VoxCPM2: pasang arsip Windows CPU x64 [llama.cpp b13810](https://github.com/ggml-org/llama.cpp/releases/tag/b13810) ke folder `engine` (`llama-tts.exe`, `llama-completion.exe`, dan DLL pendamping langsung di folder itu), lalu unduh model VoxCPM2 sekitar 3,57 GB lewat panel **Mesin → VoxCPM2 → Unduh** di studio. Model Qwen untuk arahan otomatis bersifat opsional.
 
 ## Pemakaian
 
 Tulis naskah dalam bahasa tujuan, satu blok per bagian. Tag emosi dan jeda dapat disisipkan di dalam teks blok; tag emosi mengaktifkan VoxCPM2, sedangkan jeda juga bekerja di mode Cepat. Periksa pengucapan dan kemiripan hasil sebelum ekspor. Narasi yang dibagikan wajib diberi keterangan jelas bahwa suaranya dibuat dengan AI; berkas ekspor tidak memuat keterangan itu secara otomatis. URL sesi lokal studio bersifat rahasia dan tidak untuk dibagikan.
 
-## Lisensi dan sumber
+## Struktur repositori
 
-[LICENSE](LICENSE) mengatur batas hak atas karya asli studio. Komponen pihak ketiga tunduk pada lisensinya masing-masing:
+```text
+app/            Server lokal, mesin sintesis, dan antarmuka web studio
+app/web/*.wav   41 berkas referensi suara non-EL
+assets/         Banner dan aset visual repositori
+licenses/       Teks lisensi komponen pihak ketiga
+tests/          Pemeriksaan statis repositori dan uji audio lokal
+MULAI.bat       Peluncur studio di Windows
+setup_super.py  Pemasang model mode Cepat dengan pemeriksaan SHA-256
+super.json      Manifest berkas model mode Cepat
+app/models.json Manifest unduhan model opsional beserta SHA-256
+```
+
+Yang tidak disimpan di repositori: proyek dan data pengguna, model, runtime, engine biner, font biner, installer, kunci API, dan berkas WAV referensi kelompok EL.
+
+## Pemeriksaan pengembang
+
+```powershell
+python tests/audit.py
+node --check app/web/studio.js
+node --check app/web/text.js
+```
+
+`tests/audit.py` memeriksa cakupan berkas repositori, termasuk memastikan referensi WAV kelompok EL tidak ikut tersimpan. Uji audio `python tests/check.py --vox` membutuhkan engine dan model lokal dan dapat berjalan lama di CPU.
+
+## Lisensi
+
+Kode asli studio **belum mendapat lisensi publik**; baca [LICENSE](LICENSE) untuk batas penggunaannya. Komponen pihak ketiga tunduk pada lisensinya masing-masing:
 
 | Komponen | Lisensi |
 |---|---|
@@ -76,12 +111,6 @@ Tulis naskah dalam bahasa tujuan, satu blok per bagian. Tag emosi dan jeda dapat
 
 Label EL dan V pada katalog hanya menyatakan asal profil, bukan dukungan atau afiliasi penyedia mana pun. Hak atas suara dan rekaman tetap pada pemiliknya; gunakan hanya materi yang berizin untuk kloning maupun distribusi.
 
-## Pemeriksaan pengembang
+## Pembuat
 
-```powershell
-python tests/audit.py
-node --check app/web/studio.js
-node --check app/web/text.js
-```
-
-`tests/audit.py` memeriksa cakupan berkas repositori, termasuk memastikan referensi WAV kelompok EL tidak ikut tersimpan. Uji audio `python tests/check.py --vox` membutuhkan engine dan model lokal dan dapat berjalan lama di CPU.
+Dibuat oleh **Fahriza** — [github.com/ezza-point-stock](https://github.com/ezza-point-stock)
